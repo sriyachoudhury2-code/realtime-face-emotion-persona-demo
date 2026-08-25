@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Realtime Face Emotion & Persona Overlay (Demo)</title>
+    <link rel="stylesheet" href="style.css" />
+    <!-- TensorFlow.js (optional, included for model integration) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+
+    <!-- MediaPipe libs -->
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js"></script>
+
+    <!-- Embedded TF.js model (small sample) -->
+    <script src="model/model.js"></script>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Realtime Face Emotion & Persona Overlay (Demo)</h1>
+
+      <div class="video-wrap">
+        <video id="video" playsinline></video>
+        <canvas id="overlay"></canvas>
+      </div>
+
+      <div class="controls">
+        <label><input id="toggle-landmarks" type="checkbox" checked /> Show landmarks</label>
+        <label><input id="toggle-emoji" type="checkbox" checked /> Show persona emoji</label>
+        <label>Heuristic thresholds:
+          <input id="smile-threshold" type="range" min="0.28" max="0.5" step="0.01" value="0.36" />
+        </label>
+        <div class="status" id="status">Initializing...</div>
+      </div>
+
+      <footer>
+        <small>Runs locally in-browser. Model integration: sample TF.js model included in /model/model.js</small>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
